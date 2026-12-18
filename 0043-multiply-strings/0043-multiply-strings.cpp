@@ -1,31 +1,32 @@
 class Solution {
 public:
     string multiply(string num1, string num2) {
-        if (num1 == "0" || num2 == "0")return "0";           
-        int n = num1.size();
-        int m = num2.size();
-        vector<int> result(n + m, 0);
-        for (int i = n - 1; i >= 0; i--) {
-            for (int j = m - 1; j >= 0; j--) {
-                int mul = (num1[i] - '0') * (num2[j] - '0');
-                int p1 = i + j;
-                int p2 = i + j + 1;
-                int sum = mul + result[p2];
-                result[p2] = sum % 10;
-                result[p1] += sum / 10;
+        if(num1=="0" || num2=="0")return "0";
+        int carry = 0;
+        vector<int>ans(num1.size()+num2.size(),0);
+        int num = 0;
+        for (int i = num1.size() - 1; i >= 0; i--) {
+            for (int j = num2.size() - 1; j >= 0; j--) {
+                // Multiply num1[i] and num2[j]
+                int prod = (num1[i] - '0') * (num2[j] - '0');
+
+                int sum = prod + ans[i + j + 1];
+
+                ans[i + j + 1] = sum % 10;
+                ans[i + j] += sum / 10;
             }
         }
-        string ans = "";
-        int i = 0;
-        while (i < result.size() && result[i] == 0){
-            i++;}
-
-            
-        while (i < result.size()) {
-            ans.push_back(result[i] + '0');
-            i++;
+        string s="";
+        int k=0;
+        while(k<ans.size()){
+            if(s=="" && ans[k]==0 ){
+                k++;
+                continue;
+            }
+            s+=ans[k]+'0';
+            k++;
         }
 
-        return ans;
+        return s;
     }
 };
